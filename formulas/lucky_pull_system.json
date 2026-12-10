@@ -1,0 +1,65 @@
+{
+  "name": "استقرار کامل سیستم کشیدن شانس (LuckyPullProxy)",
+  "description": "دیپلوی PSYErToken، FASOPNFT، SingleSideLiquidityPool و LuckyPullProxy به همراه انتقال کامل مالکیت‌ها به پروکسی اصلی.",
+  "solc_version": "0.8.20",
+  "steps": [
+    {
+      "step": 1,
+      "action": "deploy",
+      "contractName": "PSYErToken",
+      "source": "contracts/PSYErToken.sol",
+      "args": ["{{deployer.address}}"]
+    },
+    {
+      "step": 2,
+      "action": "deploy",
+      "contractName": "FASOPNFT",
+      "source": "contracts/FASOPNFT.sol",
+      "args": ["{{deployer.address}}"]
+    },
+    {
+      "step": 3,
+      "action": "deploy",
+      "contractName": "SingleSideLiquidityPool",
+      "source": "contracts/SingleSideLiquidityPool.sol",
+      "args": [
+        "{{deployer.address}}",
+        "{{wei:50000}}",
+        300
+      ]
+    },
+    {
+      "step": 4,
+      "action": "deploy",
+      "contractName": "LuckyPullProxy",
+      "source": "contracts/LuckyPullProxy.sol",
+      "args": [
+        "{{PSYErToken.address}}",
+        "{{FASOPNFT.address}}",
+        "{{SingleSideLiquidityPool.address}}",
+        "{{deployer.address}}"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "call_function",
+      "contractName": "PSYErToken",
+      "function": "transferOwnership",
+      "args": ["{{LuckyPullProxy.address}}"]
+    },
+    {
+      "step": 6,
+      "action": "call_function",
+      "contractName": "FASOPNFT",
+      "function": "transferOwnership",
+      "args": ["{{LuckyPullProxy.address}}"]
+    },
+    {
+      "step": 7,
+      "action": "call_function",
+      "contractName": "SingleSideLiquidityPool",
+      "function": "transferOwnership",
+      "args": ["{{LuckyPullProxy.address}}"]
+    }
+  ]
+}
