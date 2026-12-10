@@ -96,6 +96,8 @@
     "rpc_url": "https://rpc.testnet.qms.finance",
     "chain_id": "19480",
     "explorer_url": "https://testnet.qmsscan.io",
-    "evm_version": "shanghai"
+    "evm_version": "shanghai",
+    "confirmations": 1,
+    "max_priority_fee_gwei": 1
   }
 ]
