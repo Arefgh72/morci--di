@@ -90,12 +90,12 @@
     "evm_version": "shanghai"
   },
    {
-    "id": "TempoTestnet-42429",
-    "displayName": "TempoTestnet",
-    "network_name": "TempoTestnet",
-    "rpc_url": "https://rpc.testnet.tempo.xyz",
-    "chain_id": "42429",
-    "explorer_url": "https://explore.tempo.xyz",
+    "id": "QMS-Testnet-19480",
+    "displayName": "QMS Testnet",
+    "network_name": "QMS Testnet",
+    "rpc_url": "https://rpc.testnet.qms.finance",
+    "chain_id": "19480",
+    "explorer_url": "https://testnet.qmsscan.io",
     "evm_version": "shanghai"
   }
 ]
